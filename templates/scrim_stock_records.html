@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingstone | Scrim Stock Records</title><style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 25px;
+        font-family: Arial, sans-serif;
+        background: #f3f5f8;
+        color: #243247;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    }
+
+    h1 { color: #17365d; margin-bottom: 5px; }
+    .subtitle { color: #777; margin-bottom: 25px; }
+
+    .filters {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    input, select {
+        padding: 11px;
+        border: 1px solid #ccd3dc;
+        border-radius: 6px;
+        width: 100%;
+        background: white;
+    }
+
+    button, .btn {
+        padding: 11px 16px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: bold;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .filter-btn { background: #17365d; color: white; }
+    .reset-btn { background: #e5e9ef; color: #26374a; }
+    .excel-btn { background: #16845b; color: white; }
+    .new-btn { background: #17365d; color: white; }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .table-wrapper { overflow-x: auto; }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1250px;
+        font-size: 13px;
+    }
+
+    th {
+        background: #17365d;
+        color: white;
+        padding: 12px 10px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: 11px 10px;
+        border-bottom: 1px solid #e5e9ef;
+        white-space: nowrap;
+    }
+
+    tr:hover { background: #f5f8fc; }
+
+    .empty {
+        text-align: center;
+        padding: 30px;
+        color: #777;
+    }
+
+    @media(max-width: 750px) {
+        body { padding: 10px; }
+        .container { padding: 15px; }
+        .filters { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width: 450px) {
+        .filters { grid-template-columns: 1fr; }
+        .actions { flex-direction: column; }
+    }
+</style>
+
+</head><body><div class="container"><h1>KINGSTONE</h1>
+<div class="subtitle">Scrim Stock Records</div>
+
+<form method="GET" action="{{ url_for('scrim_stock_records') }}">
+
+    <div class="filters">
+
+        <input type="date" name="date"
+               value="{{ selected_date or '' }}"
+               title="Filter by Date">
+
+        <select name="brand">
+            <option value="">All Brands</option>
+            {% for item in brands %}
+                <option value="{{ item }}"
+                    {% if selected_brand == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="scrim_code">
+            <option value="">All Scrim Codes</option>
+            {% for item in scrim_codes %}
+                <option value="{{ item }}"
+                    {% if selected_scrim_code == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="gsm">
+            <option value="">All GSM</option>
+            {% for item in gsm_list %}
+                <option value="{{ item }}"
+                    {% if selected_gsm == item|string %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="size">
+            <option value="">All Sizes</option>
+            {% for item in sizes %}
+                <option value="{{ item }}"
+                    {% if selected_size == item|string %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="color">
+            <option value="">All Colors</option>
+            {% for item in colors %}
+                <option value="{{ item }}"
+                    {% if selected_color == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="supplier">
+            <option value="">All Suppliers</option>
+            {% for item in suppliers %}
+                <option value="{{ item }}"
+                    {% if selected_supplier == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+    </div>
+
+    <div class="actions">
+
+        <button type="submit" class="filter-btn">
+            Apply Filters
+        </button>
+
+        <a href="{{ url_for('scrim_stock_records') }}"
+           class="btn reset-btn">
+            Reset
+        </a>
+
+        <a href="{{ url_for('export_scrim_stock',
+            date=selected_date,
+            brand=selected_brand,
+            scrim_code=selected_scrim_code,
+            gsm=selected_gsm,
+            size=selected_size,
+            color=selected_color,
+            supplier=selected_supplier) }}"
+           class="btn excel-btn">
+            Download Excel
+        </a>
+
+        <a href="{{ url_for('scrim_stock') }}"
+           class="btn new-btn">
+            New Entry
+        </a>
+
+    </div>
+
+</form>
+
+<div class="table-wrapper">
+
+    <table>
+        <thead>
+            <tr>
+                <th>SR No.</th>
+                <th>Date</th>
+                <th>Brand</th>
+                <th>Scrim Code</th>
+                <th>GSM</th>
+                <th>Size</th>
+                <th>Color</th>
+                <th>Supplier</th>
+                <th>UOM</th>
+                <th>In.A</th>
+                <th>In.C</th>
+                <th>In.3</th>
+                <th>Use</th>
+                <th>Sale</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for row in records %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] or '' }}</td>
+                <td>{{ row[3] or '' }}</td>
+                <td>{{ row[4] or '' }}</td>
+                <td>{{ row[5] or '' }}</td>
+                <td>{{ row[6] or '' }}</td>
+                <td>{{ row[7] or '' }}</td>
+                <td>{{ row[8] or '' }}</td>
+                <td>{{ row[9] }}</td>
+                <td>{{ row[10] }}</td>
+                <td>{{ row[11] }}</td>
+                <td>{{ row[12] }}</td>
+                <td>{{ row[13] }}</td>
+                <td>{{ row[14] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="15" class="empty">
+                    No Scrim Stock records found.
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>
+
+</div></body>
+</html>

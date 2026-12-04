@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingstone Product Stock</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f5f8;
+            color: #222;
+        }
+
+        header {
+            background: #17243a;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .stock-section {
+            background: #f8f9fb;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 18px;
+        }
+
+        h3 {
+            color: #17243a;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-top: 5px;
+        }
+
+        .save-btn {
+            background: #17243a;
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .save-btn:hover {
+            background: #304968;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #17243a;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 13px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #d9f5df;
+            color: #176b2c;
+        }
+
+        .error {
+            background: #ffe0e0;
+            color: #a00000;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>KINGSTONE - Product Stock</h2>
+</header>
+
+<div class="container">
+
+    <h2>Daily Stock Entry</h2>
+
+    <!-- Success and error messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Connected to Flask POST route -->
+    <form method="POST" action="/product_stock">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Date</label>
+                <input type="date" name="entry_date" required>
+            </div>
+
+            <div>
+                <label>Product / Brand Name</label>
+
+                <select name="product_name" required>
+                    <option value="">Select Product / Brand Name</option>
+
+                    <option>KINGSTONE_70_GLOSS_YEL/YEL_PRINT_KINGSTONE INDIA</option>
+                    <option>KINGSTONE_100_MATTE_BLK/BLK_PRINT_KINGSTONE GENERAL</option>
+                    <option>PP KINGSTONE_100_MATTE_OLG/BLK_PRINT_DEFENDER</option>
+                    <option>KINGSTONE_130_MATTE_GREEN/BLK_PRINT_KINGSTONE GENERAL</option>
+                    <option>KINGSTONE_175_MATTE_YEL/YEL_PRINT_KINGSTONE GENERAL</option>
+                    <option>KINGSTONE_175_MATTE_GRY/BLK_PRINT_KINGSTONE 18 MONTH UV</option>
+                    <option>KINGSTONE_175PLUS_MATTE_OLG/BLK_PRINT_DEFENDER</option>
+                    <option>KINGSTONE_175PLUS_GLOSS_OLG/BLK_PRINT_DEFENDER</option>
+                    <option>KINGSTONE_200_MATTE_DBL/DBL_PRINT_KINGSTONE CARBON</option>
+                    <option>KINGSTONE_200_MATTE_BLK/BLK_PRINT_KINGSTONE CARBON</option>
+                    <option>KINGSTONE_225_GLOSS_WHT/WHT_PRINT_KINGSTONE LIMITED ADDITION</option>
+                    <option>KINGSTONE_250_MATTE_OLG/BLK_PRINT_KINGSTONE IS 7903</option>
+                    <option>KINGSTONE_300_GLOSS_BLK/BLK_PRINT_KINGSTONE COBRA GLOSS</option>
+                    <option>KINGSTONE_300PREMIUM_MATTE_BLK/BLK_PRINT_KINGSTONE 300 PREMIUM</option>
+                    <option>KINGSTONE_500_MATTE_BLK/BLK_PRINT_KINGSTONE 500</option>
+                    <option>KINGSTONE_500_GLOSS_BLK/BLK_PRINT_KINGSTONE 500</option>
+                    <option>KINGSTONE_500_GLOSS_BLK/BLK_PRINT_GORKHA LINER (NEW PATTERN)</option>
+                    <option>KINGSTONE_500_BLACK/BLACK_PRIN_RAIN COVER</option>
+                    <option>KINGSTONE WATER SHADE_500_GLOSS_BLK/BLK_PRINT_WATER SHADE</option>
+                    <option>SAMPLE_423_BLK/BLK_5 LAYER</option>
+                </select>
+            </div>
+
+            <div>
+                <label>GSM</label>
+                <input type="text" name="gsm">
+            </div>
+
+            <div>
+                <label>Size</label>
+                <input type="text" name="size">
+            </div>
+
+            <div class="form-group">
+    <label>Color</label>
+    <select name="color" required>
+        <option value="">Select Color</option>
+        <option value="Yellow/Yellow">Yellow/Yellow</option>
+        <option value="Black/Black">Black/Black</option>
+        <option value="Green/Black">Green/Black</option>
+        <option value="Grey/Black">Grey/Black</option>
+        <option value="OLG/Black">OLG/Black</option>
+        <option value="DBL/DBL">DBL/DBL</option>
+        <option value="White/White">White/White</option>
+    </select>
+</div>
+
+            <div>
+                <label>UOM</label>
+                <select name="uom">
+                    <option value="">Select UOM</option>
+                    <option>Kg</option>
+                    <option>SQM</option>
+                    <option>Meter</option>
+                    <option>Roll</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="stock-section">
+            <h3>Master Stock</h3>
+
+            <div class="form-grid">
+                <div>
+                    <label>Inward</label>
+                    <input type="number" step="0.01"
+                           name="master_inward" value="0" min="0">
+                </div>
+
+                <div>
+                    <label>Used</label>
+                    <input type="number" step="0.01"
+                           name="master_used" value="0" min="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="stock-section">
+            <h3>Printed Stock</h3>
+
+            <div class="form-grid">
+                <div>
+                    <label>Inward</label>
+                    <input type="number" step="0.01"
+                           name="printed_inward" value="0" min="0">
+                </div>
+
+                <div>
+                    <label>Used</label>
+                    <input type="number" step="0.01"
+                           name="printed_used" value="0" min="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="stock-section">
+            <h3>Finished Stock</h3>
+
+            <div class="form-grid">
+                <div>
+                    <label>Inward</label>
+                    <input type="number" step="0.01"
+                           name="finished_inward" value="0" min="0">
+                </div>
+
+                <div>
+                    <label>Sale</label>
+                    <input type="number" step="0.01"
+                           name="finished_sale" value="0" min="0">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Stock Entry
+        </button>
+        <a href="/product_stock_records" class="view-records-btn">
+    View Stock Records
+</a>
+
+<style>
+.view-records-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 24px;
+    background: #17365d;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+</style>
+
+    </form>
+
+    <a href="/" class="back-btn">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

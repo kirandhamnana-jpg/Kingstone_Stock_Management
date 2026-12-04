@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Raw Material Stock Records | Kingstone</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 22px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f8;
+            color: #202938;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .header {
+            background: #14243a;
+            color: white;
+            padding: 22px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #d5dce5;
+            border-radius: 5px;
+        }
+
+        button, .button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 5px;
+            background: #14243a;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .green {
+            background: #16834a;
+        }
+
+        .gray {
+            background: #64748b;
+        }
+
+        .table-card {
+            background: white;
+            padding: 18px;
+            border-radius: 9px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1250px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 11px 9px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        thead th {
+            background: #fff000;
+            color: #202938;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f5f6f8;
+        }
+
+        .stock-cell {
+            background: #fff000;
+            font-weight: bold;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media(max-width: 700px) {
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Kingstone – Raw Material Stock Report</h2>
+        <p>View and manage saved Raw Material Stock entries</p>
+    </div>
+
+    <form method="GET" action="{{ url_for('raw_material_stock_records') }}"
+          class="filters">
+
+        <div class="field">
+            <label>Filter by Date</label>
+            <input type="date" name="date" value="{{ selected_date }}">
+        </div>
+
+        <div class="field">
+            <label>System Head</label>
+            <select name="system_head">
+                <option value="">All System Heads</option>
+                {% for item in system_heads %}
+                <option value="{{ item }}"
+                    {% if selected_system_head == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Manufacturer / Supplier</label>
+            <select name="supplier">
+                <option value="">All Suppliers</option>
+                {% for item in suppliers %}
+                <option value="{{ item }}"
+                    {% if selected_supplier == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Used At</label>
+            <select name="used_at">
+                <option value="">All Locations</option>
+                {% for item in used_locations %}
+                <option value="{{ item }}"
+                    {% if selected_used_at == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit">Apply Filters</button>
+
+        <a href="{{ url_for('raw_material_stock_records') }}"
+           class="button gray">Clear</a>
+
+    </form>
+
+    <div class="table-card">
+
+        <div class="top-actions">
+            <h3>Raw Material Stock Records</h3>
+
+            <div>
+                <a href="{{ url_for('export_raw_material_stock',
+                    date=selected_date,
+                    system_head=selected_system_head,
+                    supplier=selected_supplier,
+                    used_at=selected_used_at) }}"
+                   class="button green">
+                    Download Excel
+                </a>
+
+                <a href="{{ url_for('raw_material_stock') }}"
+                   class="button">
+                    New Entry
+                </a>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>SR No.</th>
+                    <th>Date</th>
+                    <th>System Head</th>
+                    <th>Grade</th>
+                    <th>Manufacturer / Supplier</th>
+                    <th>Used At</th>
+                    <th>UOM</th>
+                    <th>Inward</th>
+                    <th>In-J</th>
+                    <th>Tape 1</th>
+                    <th>Tape 2</th>
+                    <th>Coating</th>
+                    <th>Out</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in records %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                    <td>{{ row[4] }}</td>
+                    <td>{{ row[5] }}</td>
+                    <td>{{ row[6] }}</td>
+                    <td>{{ row[7] }}</td>
+                    <td>{{ row[8] }}</td>
+                    <td>{{ row[9] }}</td>
+                    <td>{{ row[10] }}</td>
+                    <td>{{ row[11] }}</td>
+                    <td>{{ row[12] }}</td>
+                    <td class="stock-cell">{{ row[13] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="14" class="empty">
+                        No Raw Material Stock records found.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}" class="button gray">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

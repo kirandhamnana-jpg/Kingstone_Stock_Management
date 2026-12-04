@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raw Material Stock | Kingstone</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f8;
+            color: #202938;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: #14243a;
+            color: white;
+            padding: 22px 28px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            color: #cbd5e1;
+        }
+
+        .form-card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dce5;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .section-title {
+            grid-column: 1 / -1;
+            margin: 12px 0 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #14243a;
+            font-size: 17px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        button, .back-button {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button {
+            background: #14243a;
+            color: white;
+        }
+
+        button:hover {
+            background: #263e5d;
+        }
+
+        .back-button {
+            background: #e5eaf0;
+            color: #202938;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            background: #e8f7ed;
+            color: #176b35;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Kingstone – Raw Material Stock</h1>
+        <p>Raw Material Stock Report Entry</p>
+    </div>
+
+    <div class="form-card">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('raw_material_stock') }}">
+
+            <div class="form-grid">
+
+                <h3 class="section-title">Material Details</h3>
+
+                <div class="field">
+                    <label>Entry Date</label>
+                    <input type="date" name="entry_date" required>
+                </div>
+
+                <div class="field">
+                    <label>System Head</label>
+                    <select name="system_head" required>
+                        <option value="">Select System Head</option>
+                        <option>LDPE - RM</option>
+                        <option>LLDPE - RM</option>
+                        <option>HDPE - RM</option>
+                        <option>PP- RM</option>
+                        <option>Black MB</option>
+                        <option>White MB</option>
+                        <option>Grey MB</option>
+                        <option>ANANTA White MB</option>
+                        <option>Violet</option>
+                        <option>Silver MB</option>
+                        <option>Beige MB</option>
+                        <option>FR MB (Alpha)</option>
+                        <option>Yellow MB</option>
+                        <option>Yellow</option>
+                        <option>Green MB</option>
+                        <option>LEAF GREEN</option>
+                        <option>Blue MB</option>
+                        <option>ALPHA UV MB</option>
+                        <option>Filler MB Tape Grade</option>
+                        <option>Filler HD</option>
+                        <option>Filler Coating Grade</option>
+                        <option>Moisture Additive</option>
+                        <option>Delta White</option>
+                        <option>Teflon MB 430</option>
+                        <option>Nylon Additive</option>
+                        <option>LOTRYL/TPO</option>
+                        <option>A O MB</option>
+                        <option>Antibacterial Additive</option>
+                        <option>HDPE Tape RP</option>
+                        <option>PP MIX RP</option>
+                        <option>PP Tape RP</option>
+                        <option>HDPE Mix RP Gorilla</option>
+                        <option>PP MIX</option>
+                        <option>HDPE Pond Liner RP</option>
+                        <option>PP Coating RP</option>
+                        <option>MIX RM COATING</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Grade</label>
+                    <input type="text" name="grade">
+                </div>
+
+                <div class="field">
+                    <label>Manufacturer / Supplier</label>
+                    <select name="manufacturer_supplier">
+                        <option value="">Select Manufacturer / Supplier</option>
+                        <option>Imported/Rel.</option>
+                        <option>Reliance</option>
+                        <option>Alok / Karnavati</option>
+                        <option>Alok</option>
+                        <option>KARNAVATI</option>
+                        <option>polyrich</option>
+                        <option>karnawati</option>
+                        <option>NAVKAR</option>
+                        <option>Navkar</option>
+                        <option>deep/ HIGH GRADE</option>
+                        <option>GOLDMINE / DGC</option>
+                        <option>DGC / JAY</option>
+                        <option>DGC / Jay</option>
+                        <option>ANANTA</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Used At</label>
+                    <select name="used_at">
+                        <option value="">Select Usage Location</option>
+                        <option>Coating line</option>
+                        <option>Tape Line</option>
+                        <option>Tape Line/Coating line</option>
+                        <option>Tape line</option>
+                        <option>Coating Line</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>UOM</label>
+                    <select name="uom">
+                        <option value="Kg">Kg</option>
+                    </select>
+                </div>
+
+                <h3 class="section-title">Stock Details</h3>
+
+                <div class="field">
+                    <label>Inward</label>
+                    <input type="number" step="0.01" name="inward" value="0">
+                </div>
+
+                <div class="field">
+                    <label>In-J</label>
+                    <input type="number" step="0.01" name="in_j" value="0">
+                </div>
+
+                <div class="field">
+                    <label>Tape 1</label>
+                    <input type="number" step="0.01" name="tape_1" value="0">
+                </div>
+
+                <div class="field">
+                    <label>Tape 2</label>
+                    <input type="number" step="0.01" name="tape_2" value="0">
+                </div>
+
+                <div class="field">
+                    <label>Coating</label>
+                    <input type="number" step="0.01" name="coating" value="0">
+                </div>
+
+                <div class="field">
+                    <label>Out</label>
+                    <input type="number" step="0.01" name="out_quantity" value="0">
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+    <button type="submit">Save Raw Material Entry</button>
+
+    <a href="{{ url_for('raw_material_stock_records') }}"
+       class="back-button">
+        View Stock Records
+    </a>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="back-button">
+        Back to Dashboard
+    </a>
+
+</div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kingstone Stock Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5f8;
+            color: #222;
+        }
+
+        header {
+            background: #17243a;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        header h1 {
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            margin-top: 7px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #777;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+            border-top: 4px solid #d6ad28;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 13px;
+            color: #17243a;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 65px;
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #17243a;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #304968;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>KINGSTONE</h1>
+    <p>Stock Management System</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Dashboard</h2>
+        <p>Select a stock category to manage your inventory.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Kingstone Product Stock</h3>
+            <p>
+                Manage Master, Printed and Finished stock
+                in one product stock form.
+            </p>
+            <a href="/product_stock" class="btn">
+                Open Form
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Raw Material Stock</h3>
+            <p>
+                Manage raw materials, suppliers, inward,
+                production usage and available stock.
+            </p>
+            <a href="/raw_material_stock" class="btn">
+                Open Form
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Scrim Stock</h3>
+            <p>
+                Manage brands, scrim codes, GSM, sizes,
+                suppliers and stock movement.
+            </p>
+            <a href="/scrim_stock" class="btn">
+                Open Form
+            </a>
+        </div>
+
+
+    </div>
+
+</div>
+
+<footer>
+    Kingstone Stock Management System
+</footer>
+
+</body>
+</html>

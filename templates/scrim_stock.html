@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingstone | Scrim Stock</title><style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 25px;
+        font-family: Arial, sans-serif;
+        background: #f3f5f8;
+        color: #243247;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 20px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    }
+
+    .header {
+        border-bottom: 2px solid #17365d;
+        padding-bottom: 18px;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        margin: 0;
+        color: #17365d;
+        font-size: 27px;
+    }
+
+    .header p {
+        margin: 8px 0 0;
+        color: #777;
+    }
+
+    .section-title {
+        font-size: 17px;
+        font-weight: bold;
+        color: #17365d;
+        margin: 25px 0 15px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 7px;
+        color: #394b60;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #ccd3dc;
+        border-radius: 6px;
+        font-size: 14px;
+        background: white;
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: #17365d;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    button, .btn {
+        border: none;
+        padding: 12px 22px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .save-btn {
+        background: #17365d;
+        color: white;
+    }
+
+    .records-btn {
+        background: #16845b;
+        color: white;
+    }
+
+    .back-btn {
+        background: #e5e9ef;
+        color: #26374a;
+    }
+
+    button:hover, .btn:hover {
+        opacity: 0.88;
+    }
+
+    .message {
+        padding: 12px;
+        margin-bottom: 18px;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .success {
+        background: #d9f3e5;
+        color: #176b42;
+    }
+
+    .error {
+        background: #fde2e2;
+        color: #a12626;
+    }
+
+    .note {
+        margin-top: 18px;
+        color: #777;
+        font-size: 12px;
+    }
+
+    @media (max-width: 750px) {
+        body { padding: 10px; }
+        .container { padding: 20px; }
+        .form-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+        .form-grid { grid-template-columns: 1fr; }
+        .buttons { flex-direction: column; }
+        button, .btn { width: 100%; }
+    }
+</style>
+
+</head><body><div class="container"><div class="header">
+    <h1>KINGSTONE</h1>
+    <p>Scrim Stock Management</p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form method="POST" action="{{ url_for('scrim_stock') }}">
+
+    <div class="section-title">Basic Information</div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>Entry Date *</label>
+            <input type="date" name="entry_date" required>
+        </div>
+
+        <div class="form-group">
+            <label>Brand</label>
+            <select name="brand">
+                <option value="">Select Brand</option>
+                <option>KINGSTONE_70</option>
+                <option>KINGSTONE_100</option>
+                <option>KINGSTONE_120</option>
+                <option>KingStone_120</option>
+                <option>KingStone_160</option>
+                <option>TRIAL_RP MIX</option>
+                <option>KingStone_160/190</option>
+                <option>KingStone_165</option>
+                <option>KingStone_200</option>
+                <option>KingStone_250/300</option>
+                <option>KingStone_300 ISI</option>
+                <option>KingStone_500 ISI</option>
+                <option>KingStone_500 Plus ISI</option>
+                <option>SHISH_40MIL</option>
+                <option>Gorilla_300</option>
+                <option>Gorilla_160</option>
+                <option>Gorilla_500</option>
+                <option>DEFENDER</option>
+                <option>KINGSTONE</option>
+                <option>GREEN GORILLA_115</option>
+                <option>GREEN GORILLA_90</option>
+                <option>PP_WHITE_40_110</option>
+                <option>sample roll</option>
+                <option>hold roll</option>
+                <option>HD_40GSM_WHITE ALPHA</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Scrim Code</label>
+            <select name="scrim_code">
+                <option value="">Select Scrim Code</option>
+                <option>PP_40_150_White (CP)</option>
+                <option>HD_50_150_White (CK)</option>
+                <option>HD_50_150_BLACK (CO)</option>
+                <option>HD_75_150_White</option>
+                <option>HD_77_148_Black (CA)</option>
+                <option>HD_103_150_Black (CB)</option>
+                <option>HD_110_150_BLACK (SG) RP</option>
+                <option>HD_103_100_White</option>
+                <option>HD_100_148_White</option>
+                <option>HD_121_150_Black (10X11) (SD)</option>
+                <option>HD_120_150_Black (CD)</option>
+                <option>HD_125_150_White (SE)</option>
+                <option>HD_133_150_Black (CF)</option>
+                <option>HD_140_148_Black (CH)</option>
+                <option>HD_140_148_Black (SI)</option>
+                <option>HD_250_150_Black (SA)</option>
+                <option>HD_250_150_Black (SD) (NEW)</option>
+                <option>HD_300_150_Black (SB)</option>
+                <option>HD_300_125_Black (SB)</option>
+                <option>HD_235_150_Black (SF)</option>
+                <option>GO_145_150_Black (CG)</option>
+                <option>GO_103_144_Black (CC)</option>
+                <option>GO_115_144_Black (CC)</option>
+                <option>GO_263_150_Black (SC)</option>
+                <option>GO_263_90_Black (SC)</option>
+                <option>PP_50_150_BLACK (7X7) (CO)</option>
+                <option>PP_50_112_BLACK (7X7) (CO)</option>
+                <option>PP_50_145_BLACK WHITE (5X7)</option>
+                <option>PP_117_144_WHITE (10X10) (CN)</option>
+                <option>PP_117_60+84_WHITE (10X10) (CN)</option>
+                <option>PP_90_144_BLACK (10X10) (CM)</option>
+                <option>PP_WHITE_40_110</option>
+                <option>sample roll</option>
+                <option>hold roll (GREEN GORILLA)</option>
+                <option>HD_40GSM_WHITE ALPHA (7X7)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>GSM</label>
+            <input type="text" name="gsm" placeholder="Enter GSM">
+        </div>
+
+        <div class="form-group">
+            <label>Size</label>
+            <input type="text" name="size" placeholder="Enter size">
+        </div>
+
+        <div class="form-group">
+            <label>Color</label>
+            <input type="text" name="color" placeholder="Enter color">
+        </div>
+
+        <div class="form-group">
+            <label>Supplier</label>
+            <select name="supplier">
+                <option value="">Select Supplier</option>
+                <option>Ananta</option>
+                <option>ANANTA</option>
+                <option>AVANTIKA</option>
+                <option>KUSHAL</option>
+                <option>OSCAR</option>
+                <option>Oscar</option>
+                <option>Ananta / OS...</option>
+                <option>AVANTIKA / KUSH...</option>
+                <option>Ananta / LA...</option>
+                <option>OSCAR / KIP...</option>
+                <option>Oscar / Ozo...</option>
+                <option>OSCAR / aur...</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>UOM</label>
+            <select name="uom">
+                <option value="">Select UOM</option>
+                <option value="Meter" selected>Meter</option>
+                <option value="Kg">Kg</option>
+                <option value="Roll">Roll</option>
+                <option value="Nos">Nos</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="section-title">Stock Details</div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>In.A</label>
+            <input type="number" step="0.01" name="in_a" value="0">
+        </div>
+
+        <div class="form-group">
+            <label>In.C</label>
+            <input type="number" step="0.01" name="in_c" value="0">
+        </div>
+
+        <div class="form-group">
+            <label>In.3</label>
+            <input type="number" step="0.01" name="in_3" value="0">
+        </div>
+
+        <div class="form-group">
+            <label>Use</label>
+            <input type="number" step="0.01" name="used" value="0">
+        </div>
+
+        <div class="form-group">
+            <label>Sale</label>
+            <input type="number" step="0.01" name="sale" value="0">
+        </div>
+
+        <div class="form-group">
+            <label>Stock</label>
+            <input type="number" step="0.01" name="stock" value="0">
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <button type="submit" class="save-btn">
+            Save Scrim Stock
+        </button>
+
+        <a href="{{ url_for('scrim_stock_records') }}" class="btn records-btn">
+            View Scrim Stock Records
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="btn back-btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <p class="note">
+        Note: Stock is currently entered manually.
+        Automatic stock calculation will be added after confirming
+        the original report's formula.
+    </p>
+
+</form>
+
+</div></body>
+</html>

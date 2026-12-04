@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kingstone Product Stock Records</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f1f3f6;
+            color: #222;
+        }
+
+        .header {
+            background: #17365d;
+            color: white;
+            padding: 18px 22px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .header a {
+            background: white;
+            color: #17365d;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 18px;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: end;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 160px;
+            flex: 1;
+        }
+
+        .filter-group label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            width: 100%;
+            background: white;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-buttons button,
+        .filter-buttons a {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .apply-btn {
+            background: #17365d;
+            color: white;
+        }
+
+        .clear-btn {
+            background: #e5e5e5;
+            color: #222;
+        }
+
+        .record-count {
+            padding: 12px;
+            background: #e8edf3;
+            font-weight: bold;
+            border: 1px solid #ddd;
+        }
+
+        .download-section {
+            background: white;
+            padding: 15px;
+            border: 1px solid #ddd;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #168044;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .download-btn:hover {
+            background: #106534;
+        }
+
+        .table-container {
+            background: white;
+            overflow-x: auto;
+            border: 1px solid #ccc;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1550px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 10px 8px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        thead th {
+            background: #fff200;
+            color: #222;
+            font-weight: bold;
+        }
+
+        thead .master-heading {
+            background: #dce6f1;
+        }
+
+        thead .printed-heading {
+            background: #e2f0d9;
+        }
+
+        thead .finished-heading {
+            background: #fce4d6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        tbody tr:hover {
+            background: #fff4c2;
+        }
+
+        td.product-name {
+            text-align: left;
+            min-width: 350px;
+        }
+
+        .stock-cell {
+            background: #fff2cc;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            padding: 30px;
+            text-align: center;
+            color: #666;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #17365d;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+
+            .header h2 {
+                font-size: 18px;
+            }
+
+            .filter-group {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>Kingstone Product Stock Records</h2>
+        <a href="/product_stock">+ New Stock Entry</a>
+    </div>
+
+
+    <!-- FILTER SECTION -->
+
+    <form method="GET"
+          action="/product_stock_records"
+          class="filter-box">
+
+        <div class="filter-group">
+            <label>Select Date</label>
+
+            <input type="date"
+                   name="date"
+                   value="{{ selected_date }}">
+        </div>
+
+
+        <div class="filter-group">
+            <label>Product / Brand Name</label>
+
+            <select name="product">
+
+                <option value="">All Products</option>
+
+                {% for product in products %}
+
+                <option value="{{ product }}"
+                    {% if selected_product == product %}selected{% endif %}>
+                    {{ product }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+
+        <div class="filter-group">
+            <label>GSM</label>
+
+            <select name="gsm">
+
+                <option value="">All GSM</option>
+
+                {% for gsm in gsm_list %}
+
+                <option value="{{ gsm }}"
+                    {% if selected_gsm == gsm %}selected{% endif %}>
+                    {{ gsm }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+
+        <div class="filter-group">
+            <label>Color</label>
+
+            <select name="color">
+
+                <option value="">All Colors</option>
+
+                {% for color in colors %}
+
+                <option value="{{ color }}"
+                    {% if selected_color == color %}selected{% endif %}>
+                    {{ color }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+
+        <div class="filter-buttons">
+
+            <button type="submit" class="apply-btn">
+                Apply Filters
+            </button>
+
+            <a href="/product_stock_records" class="clear-btn">
+                Clear
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <!-- RECORD COUNT -->
+
+    <div class="record-count">
+        Showing {{ records|length }} Records
+    </div>
+
+
+    <!-- EXCEL DOWNLOAD BUTTON -->
+
+    <div class="download-section">
+
+        <a
+            href="{{ url_for(
+                'export_product_stock',
+                date=selected_date,
+                product=selected_product,
+                gsm=selected_gsm,
+                color=selected_color
+            ) }}"
+            class="download-btn">
+
+            ↓ Download Excel
+
+        </a>
+
+    </div>
+
+
+    <!-- STOCK TABLE -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th rowspan="2">SR No.</th>
+                    <th rowspan="2">Date</th>
+                    <th rowspan="2">Product / Brand Name</th>
+                    <th rowspan="2">GSM</th>
+                    <th rowspan="2">Size</th>
+                    <th rowspan="2">Color</th>
+                    <th rowspan="2">UOM</th>
+
+                    <th colspan="3" class="master-heading">
+                        Master
+                    </th>
+
+                    <th colspan="3" class="printed-heading">
+                        Printed
+                    </th>
+
+                    <th colspan="3" class="finished-heading">
+                        Finished
+                    </th>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>Inward</th>
+                    <th>Used</th>
+                    <th>Stock</th>
+
+                    <th>Inward</th>
+                    <th>Used</th>
+                    <th>Stock</th>
+
+                    <th>Inward</th>
+                    <th>Sale</th>
+                    <th>Stock</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for row in records %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td class="product-name">{{ row[2] }}</td>
+                    <td>{{ row[3] or '' }}</td>
+                    <td>{{ row[4] or '' }}</td>
+                    <td>{{ row[5] or '' }}</td>
+                    <td>{{ row[6] or '' }}</td>
+
+                    <td>{{ row[7] or 0 }}</td>
+                    <td>{{ row[8] or 0 }}</td>
+                    <td class="stock-cell">{{ row[9] or 0 }}</td>
+
+                    <td>{{ row[10] or 0 }}</td>
+                    <td>{{ row[11] or 0 }}</td>
+                    <td class="stock-cell">{{ row[12] or 0 }}</td>
+
+                    <td>{{ row[13] or 0 }}</td>
+                    <td>{{ row[14] or 0 }}</td>
+                    <td class="stock-cell">{{ row[15] or 0 }}</td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="16" class="empty-message">
+                        No stock records found for the selected filters.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <a href="/" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</body>
+
+</html>
